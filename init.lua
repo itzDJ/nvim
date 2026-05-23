@@ -54,10 +54,10 @@ vim.pack.add({
   "https://github.com/nvim-lua/plenary.nvim",
   "https://github.com/nvim-telescope/telescope.nvim",
   "https://github.com/windwp/nvim-autopairs",
-  { src = "https://github.com/catppuccin/nvim", name = "catppuccin" },
+  "https://github.com/folke/tokyonight.nvim",
 })
 
-vim.cmd.colorscheme("catppuccin-mocha")
+vim.cmd.colorscheme("tokyonight-night")
 vim.diagnostic.config({ virtual_text = true })
 
 require("mason").setup()
