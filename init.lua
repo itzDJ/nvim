@@ -13,17 +13,15 @@ vim.opt.listchars = { space = "·", tab = "-->" }
 vim.opt.signcolumn = "no"
 vim.opt.ignorecase = true
 vim.opt.smartcase = true
-vim.opt.termguicolors = true
 
 -- KEYMAPS
 vim.g.mapleader = " "
-vim.keymap.set("n", "<leader>t", ":Explore<CR>")
+vim.keymap.set("n", "<leader>t", "<cmd>Explore<CR>")
 vim.keymap.set("n", "<c-j>", ":m .+1<CR>==")
 vim.keymap.set("n", "<c-k>", ":m .-2<CR>==")
 vim.keymap.set("v", "<c-j>", ":m '>+1<CR>gv=gv")
 vim.keymap.set("v", "<c-k>", ":m '<-2<CR>gv=gv")
-vim.keymap.set("n", "<leader>y", '"+y')
-vim.keymap.set("v", "<leader>y", '"+y')
+vim.keymap.set({ "n", "v" }, "<leader>y", '"+y')
 
 -- PLUGINS
 vim.pack.add({
@@ -45,19 +43,13 @@ vim.diagnostic.config({ virtual_text = true })
 require("mason").setup()
 require("mason-lspconfig").setup()
 require("mason-tool-installer").setup({
-    ensure_installed = {
-        "lua_ls",
-        "stylua",
-        "pyright",
-        "black",
-        "isort",
-    },
+    ensure_installed = { "lua_ls", "stylua", "ty", "ruff" },
 })
 
 require("conform").setup({
     formatters_by_ft = {
         lua = { "stylua" },
-        python = { "isort", "black" },
+        python = { "ruff_organize_imports", "ruff_format" },
     },
     formatters = {
         stylua = {
