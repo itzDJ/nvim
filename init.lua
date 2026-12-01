@@ -43,13 +43,14 @@ vim.diagnostic.config({ virtual_text = true })
 require("mason").setup()
 require("mason-lspconfig").setup()
 require("mason-tool-installer").setup({
-    ensure_installed = { "lua_ls", "stylua", "ty", "ruff" },
+    ensure_installed = { "lua_ls", "stylua", "ty", "ruff", "prettier" },
 })
 
 require("conform").setup({
     formatters_by_ft = {
         lua = { "stylua" },
         python = { "ruff_organize_imports", "ruff_format" },
+        markdown = { "prettier" },
     },
     formatters = {
         stylua = {
@@ -57,7 +58,7 @@ require("conform").setup({
         },
     },
     format_on_save = {
-        timeout_ms = 500,
+        timeout_ms = 1000,
     },
 })
 
