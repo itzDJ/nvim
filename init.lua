@@ -34,10 +34,10 @@ vim.pack.add({
     "https://github.com/nvim-lua/plenary.nvim",
     "https://github.com/nvim-telescope/telescope.nvim",
     "https://github.com/windwp/nvim-autopairs",
-    "https://github.com/folke/tokyonight.nvim",
+    "https://github.com/reklai/colorrex.nvim",
 })
 
-vim.cmd.colorscheme("tokyonight-moon")
+vim.cmd.colorscheme("colorrex")
 vim.diagnostic.config({ virtual_text = true })
 
 require("mason").setup()
